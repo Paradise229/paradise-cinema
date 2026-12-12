@@ -2,13 +2,24 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}
+  iframe{width:100%;height:100%;border:0;display:block}
+  iframe.crop{height:calc(100% + 240px);margin-top:-95px}
+</style>
 </head>
 <body>
 <script>
-  const id = new URLSearchParams(location.search).get('id');
+  const p = new URLSearchParams(location.search);
+  const id = p.get('id');
+  const src = p.get('src');
+  const type = p.get('type') === 'series' ? 'series' : 'film';
   if (id) {
-    document.body.innerHTML = '<iframe src="https://flcksbr' + '.top/film/' + id + '/" allowfullscreen></iframe>';
+    if (src === '2') {
+      document.body.innerHTML = '<iframe class="crop" src="https://www.sspoisk' + '.ru/' + type + '/' + id + '/" scrolling="no" allowfullscreen></iframe>';
+    } else {
+      document.body.innerHTML = '<iframe src="https://flcksbr' + '.top/' + type + '/' + id + '/" allowfullscreen></iframe>';
+    }
   }
 </script>
 </body>
