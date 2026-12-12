@@ -21,7 +21,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
-
 /* header */
 header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 14px;background:rgba(24,26,32,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1);color:#f3f4f7}
 .hbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;color:#f3f4f7;font-weight:600}
@@ -30,7 +29,6 @@ header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr a
 .logo{margin:0;font:900 22px/1 "Arial Black",Impact,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;color:#fff;white-space:nowrap}
 .logo span{color:var(--gold);margin-left:.3em}
 @media (max-width:480px){.logo{font-size:16px}.hbtn{padding:7px 10px;font-size:14px}}
-
 /* panels */
 .panel{position:fixed;top:58px;z-index:60;width:min(360px,94vw);max-height:calc(100vh - 70px);overflow:auto;padding:16px;background:rgba(24,26,32,.97);color:#f3f4f7;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 #pF{left:10px}#pS{right:10px}
@@ -64,11 +62,9 @@ a.hbtn{display:inline-block;text-decoration:none}
 .recent a:hover{background:rgba(245,158,11,.22)}
 .empty{color:#a2a8b6;font-size:14px;margin:0}
 .link{background:none;border:0;color:var(--gold);padding:6px 0;font-size:14px;text-decoration:underline}
-
 /* to top */
 #top{position:fixed;top:68px;left:50%;z-index:40;transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:.25s;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(24,26,32,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-weight:600}
 #top.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-
 /* catalog */
 .wrap{max-width:1200px;margin:0 auto;padding:22px 16px 60px}
 .count{margin:0 0 16px;color:var(--muted);font-size:14px}
@@ -92,7 +88,6 @@ a.hbtn{display:inline-block;text-decoration:none}
 .kp{color:var(--gold);font-weight:700;white-space:nowrap}
 .none{text-align:center;padding:60px 0;color:var(--muted)}
 .none button{margin-top:10px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-
 /* movie page */
 .back{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
 .vc{max-width:760px;margin:22px auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
@@ -123,7 +118,6 @@ a.hbtn{display:inline-block;text-decoration:none}
 .adnote b{display:block;color:var(--text);margin-bottom:4px}
 .adnote a{color:var(--gold);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-
 /* Shuffle button styles */
 #shuffleBtn { transition: background .2s, border-color .2s, color .2s; }
 #shuffleBtn:hover { background: rgba(245,158,11,.1) !important; }
@@ -131,80 +125,73 @@ a.hbtn{display:inline-block;text-decoration:none}
 </head>
 <body>
 <header>
-  <button class="hbtn" id="btnF" aria-expanded="false" aria-controls="pF">≡ Фильтры</button>
-  <a class="logo" href="#" aria-label="PARADISE CINEMA — каталог">PARADISE<span>CINEMA</span></a>
-  <div class="hr">
-    <a class="hbtn navlink" href="index.html">Фильмы</a>
-    <button class="hbtn" id="btnS" aria-expanded="false" aria-controls="pS" aria-label="Настройки">⚙</button>
-  </div>
+<button class="hbtn" id="btnF" aria-expanded="false" aria-controls="pF">≡ Фильтры</button>
+<a class="logo" href="#" aria-label="PARADISE CINEMA — каталог">PARADISE<span>CINEMA</span></a>
+<div class="hr">
+<a class="hbtn navlink" href="index.html">Фильмы</a>
+<button class="hbtn" id="btnS" aria-expanded="false" aria-controls="pS" aria-label="Настройки">⚙</button>
+</div>
 </header>
-
 <div class="panel" id="pF" hidden>
-  <h2>Фильтры</h2>
-  <label for="q">Поиск по названию</label>
-  <input type="search" id="q" placeholder="Например, Кухня">
-  <label>Жанр</label>
-  <div class="chips" id="genres"></div>
-  <label for="wStatus">Статус</label>
-  <select id="wStatus">
-    <option value="all">Все</option>
-    <option value="watched">Только просмотренные</option>
-    <option value="unwatched">Только непросмотренные</option>
-  </select>
-  <div class="trow"><span>Только избранное <small id="favCount"></small></span><button class="sw" id="favOnly" role="switch" aria-checked="false" aria-label="Только избранное"></button></div>
-  <label for="minKp">Минимальный рейтинг КП: <b id="minV">0</b></label>
-  <input type="range" id="minKp" min="0" max="9" step="0.5" value="0">
-  <button class="link" id="reset">Сбросить фильтры</button>
+<h2>Фильтры</h2>
+<label for="q">Поиск по названию</label>
+<input type="search" id="q" placeholder="Например, Кухня">
+<label>Жанр</label>
+<div class="chips" id="genres"></div>
+<label for="wStatus">Статус</label>
+<select id="wStatus">
+<option value="all">Все</option>
+<option value="watched">Только просмотренные</option>
+<option value="unwatched">Только непросмотренные</option>
+</select>
+<div class="trow"><span>Только избранное <small id="favCount"></small></span><button class="sw" id="favOnly" role="switch" aria-checked="false" aria-label="Только избранное"></button></div>
+<label for="minKp">Минимальный рейтинг КП: <b id="minV">0</b></label>
+<input type="range" id="minKp" min="0" max="9" step="0.5" value="0">
+<button class="link" id="reset">Сбросить фильтры</button>
 </div>
-
 <div class="panel" id="pS" hidden>
-  <h2>Настройки</h2>
-  <label>Раздел</label>
-  <div class="seg" id="sect"><a href="index.html">Фильмы</a><a href="series.html" aria-current="page">Сериалы</a></div>
-  <label>Тема оформления</label>
-  <div class="seg" id="theme"><button data-t="dark">Темная</button><button data-t="light">Светлая</button></div>
-  <div class="trow"><span>Теплый фильтр (для глаз)</span><button class="sw" id="warm" role="switch" aria-checked="false" aria-label="Теплый фильтр (для глаз)"></button></div>
-  <label>Недавно просмотренные</label>
-  <ul class="recent" id="recent"></ul>
-  <button class="link" id="clearRecent">Очистить список</button>
+<h2>Настройки</h2>
+<label>Раздел</label>
+<div class="seg" id="sect"><a href="index.html">Фильмы</a><a href="series.html" aria-current="page">Сериалы</a></div>
+<label>Тема оформления</label>
+<div class="seg" id="theme"><button data-t="dark">Темная</button><button data-t="light">Светлая</button></div>
+<div class="trow"><span>Теплый фильтр (для глаз)</span><button class="sw" id="warm" role="switch" aria-checked="false" aria-label="Теплый фильтр (для глаз)"></button></div>
+<label>Недавно просмотренные</label>
+<ul class="recent" id="recent"></ul>
+<button class="link" id="clearRecent">Очистить список</button>
 </div>
-
 <button id="top" aria-label="Наверх">Наверх</button>
-
 <main>
-  <section id="catalog" class="wrap">
-    <nav class="tabs"><a href="index.html">Фильмы</a><a href="series.html" aria-current="page">Сериалы</a></nav>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-      <p class="count" id="count" style="margin:0;"></p>
-      <button id="shuffleBtn" class="hbtn" style="background:none; color:var(--gold); border:1px solid var(--gold); font-size:14px; padding:6px 12px;">Перемешать</button>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="view" class="wrap" hidden>
-    <button class="back" id="back">Назад в каталог</button>
-    <div class="vc">
-      <div class="vposter" id="vposter"></div>
-      <h1 id="vtitle"></h1>
-      <button class="watched-btn" id="markWatched">Отметить просмотренным</button>
-      <div class="ratings" id="vrat"></div>
-      <button class="watch" id="watch">Смотреть</button>
-      <p id="vdesc"></p>
-      <div class="recommend" id="recommend" hidden></div>
-      <div class="player" id="player"></div>
-      <div class="srcs" id="srcs">
-        <button class="src" id="src1" aria-pressed="true">Плеер 1 (Основной)</button>
-        <a class="src" id="src2" target="_blank" rel="noopener">Открыть в ReYoHoHo ↗</a>
-        <a class="src" id="src3" target="_blank" rel="noopener">Открыть в Flicksbar ↗</a>
-      </div>
-      <div class="adnote"><b>Для просмотра без встроенной рекламы в плеере</b>
-        На компьютере: <a href="https://ublockorigin.com" target="_blank" rel="noopener">uBlock Origin</a>. На телефоне: браузер <a href="https://brave.com" target="_blank" rel="noopener">Brave</a>.</div>
-    </div>
-  </section>
+<section id="catalog" class="wrap">
+<nav class="tabs"><a href="index.html">Фильмы</a><a href="series.html" aria-current="page">Сериалы</a></nav>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+<p class="count" id="count" style="margin:0;"></p>
+<button id="shuffleBtn" class="hbtn" style="background:none; color:var(--gold); border:1px solid var(--gold); font-size:14px; padding:6px 12px;">Перемешать</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="view" class="wrap" hidden>
+<button class="back" id="back">Назад в каталог</button>
+<div class="vc">
+<div class="vposter" id="vposter"></div>
+<h1 id="vtitle"></h1>
+<button class="watched-btn" id="markWatched">Отметить просмотренным</button>
+<div class="ratings" id="vrat"></div>
+<button class="watch" id="watch">Смотреть</button>
+<p id="vdesc"></p>
+<div class="recommend" id="recommend" hidden></div>
+<div class="player" id="player"></div>
+<div class="srcs" id="srcs">
+<button class="src" id="src1" aria-pressed="true">Плеер 1 (Основной)</button>
+<a class="src" id="src2" target="_blank" rel="noopener">Открыть в ReYoHoHo ↗</a>
+<a class="src" id="src3" target="_blank" rel="noopener">Открыть в Flicksbar ↗</a>
+</div>
+<div class="adnote"><b>Для просмотра без встроенной рекламы в плеере</b>
+На компьютере: <a href="https://ublockorigin.com" target="_blank" rel="noopener">uBlock Origin</a>. На телефоне: браузер <a href="https://brave.com" target="_blank" rel="noopener">Brave</a>.</div>
+</div>
+</section>
 </main>
-
 <div id="warm-overlay" aria-hidden="true"></div>
-
 <script>
 const RAW_SERIES=[
 [5304403,"Слово пацана. Кровь на асфальте",2023,"Драма",7.7,7.5,"1988 год, Казань. Школьник вступает в уличную группировку, где свои законы и жестокие правила.",null],
@@ -313,20 +300,19 @@ const RAW_SERIES=[
 [1171650,"СеняФедя",2018,"Комедия",7.5,7.0,"Сериал о приключениях двух друзей, которые постоянно попадают в нелепые ситуации.",null],
 [988784,"Отель Элеон",2016,"Комедия",7.4,7.0,"Сотрудники элитного отеля пытаются справиться с капризными гостями и личными проблемами.",null],
 [4295117,"Асока",2023,"Фантастика",6.7,7.3,"Асока Тано продолжает борьбу с остатками Империи и ищет путь к возрождению Ордена Джедаев.",null],
-[258621,"Блич",2004,"Аниме",8.1,8.2,"Школьник Ичиго Куросаки получает силы бога смерти и начинает защищать людей от злых духов.","null"],
-[4541515,"Бункер / Укрытие",2023,"Фантастика",7.8,8.1,"В будущем люди живут в огромном подземном бункере, но героиня начинает подозревать, что снаружи всё не так, как им говорят.","null"],
-[696973,"Банши",2013,"Боевик",8.0,8.4,"Бывший заключенный выдает себя за шерифа в маленьком городке, но его темное прошлое настигает его.","null"],
-[4635062,"Пингвин",2024,"Криминал",7.8,8.5,"История Освальда Кобблпота после событий фильма «Бэтмен».","null"],
-[1394131,"Фоллаут",2024,"Фантастика",7.3,8.3,"Спустя 200 лет после ядерной войны жители убежища выходят на поверхность, где их ждет опасный мир.","null"],
-[723959,"Кремниевая долина",2014,"Комедия",8.1,8.5,"Группа программистов пытается создать успешный стартап в Кремниевой долине, сталкиваясь с конкурентами.","null"],
-[1115630,"Ты",2018,"Триллер",7.5,7.7,"Молодой продавец книжного магазина влюбляется в девушку и начинает преследовать ее, используя современные технологии.","null"],
-[573840,"Уральские пельмени",2009,"Комедия",7.0,6.5,"Юмористическое шоу, в котором артисты разыгрывают сценки на различные темы.","null"],
-[13223327,"Азбука Уральских пельменей",2019,"Комедия",6.8,6.2,"Новогодние выпуски популярного шоу, где участники разыгрывают сценки на каждую букву алфавита.","null"],
-[13223275,"География Уральских пельменей",2022,"Комедия",6.5,6.0,"Сценки, связанные с различными городами и странами, в которых путешествуют герои шоу.","null"],
-[405644,"КВН. Высшая лига",1961,"Комедия",7.8,7.2,"Клуб веселых и находчивых — легендарная телепередача, где команды соревнуются в юморе.","null"],
+[258621,"Блич",2004,"Аниме",8.1,8.2,"Школьник Ичиго Куросаки получает силы бога смерти и начинает защищать людей от злых духов.",null],
+[4541515,"Бункер / Укрытие",2023,"Фантастика",7.8,8.1,"В будущем люди живут в огромном подземном бункере, но героиня начинает подозревать, что снаружи всё не так, как им говорят.",null],
+[696973,"Банши",2013,"Боевик",8.0,8.4,"Бывший заключенный выдает себя за шерифа в маленьком городке, но его темное прошлое настигает его.",null],
+[4635062,"Пингвин",2024,"Криминал",7.8,8.5,"История Освальда Кобблпота после событий фильма «Бэтмен».",null],
+[1394131,"Фоллаут",2024,"Фантастика",7.3,8.3,"Спустя 200 лет после ядерной войны жители убежища выходят на поверхность, где их ждет опасный мир.",null],
+[723959,"Кремниевая долина",2014,"Комедия",8.1,8.5,"Группа программистов пытается создать успешный стартап в Кремниевой долине, сталкиваясь с конкурентами.",null],
+[1115630,"Ты",2018,"Триллер",7.5,7.7,"Молодой продавец книжного магазина влюбляется в девушку и начинает преследовать ее, используя современные технологии.",null],
+[573840,"Уральские пельмени",2009,"Комедия",7.0,6.5,"Юмористическое шоу, в котором артисты разыгрывают сценки на различные темы.",null],
+[13223327,"Азбука Уральских пельменей",2019,"Комедия",6.8,6.2,"Новогодние выпуски популярного шоу, где участники разыгрывают сценки на каждую букву алфавита.",null],
+[13223275,"География Уральских пельменей",2022,"Комедия",6.5,6.0,"Сценки, связанные с различными городами и странами, в которых путешествуют герои шоу.",null],
+[405644,"КВН. Высшая лига",1961,"Комедия",7.8,7.2,"Клуб веселых и находчивых — легендарная телепередача, где команды соревнуются в юморе.",null],
 ];
 const MOVIES=RAW_SERIES.map(r=>({id:r[0],title:r[1],year:r[2],genre:r[3],kp:r[4],imdb:r[5],desc:r[6],franchise:r[7]||null}));
-
 const $=s=>document.querySelector(s);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const posterUrl=id=>'https://st.kp.yandex.net/images/film_iphone/iphone360_'+id+'.jpg';
@@ -339,67 +325,62 @@ function updateFavCount(){$('#favCount').textContent=favs.size?'('+favs.size+')'
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);ls.set(FAV_KEY,[...favs]);updateFavCount()}
 function toggleWatched(id){watched.has(id)?watched.delete(id):watched.add(id);ls.set(WATCH_KEY,[...watched])}
 function makeFav(m){
-  const b=document.createElement('button');b.type='button';b.className='fav';
-  const sync=()=>{const on=favs.has(m.id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';b.setAttribute('aria-label',on?'Убрать из избранного':'Добавить в избранное')};
-  sync();
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();toggleFav(m.id);sync();if(state.fav)renderCatalog()};
-  return b;
+const b=document.createElement('button');b.type='button';b.className='fav';
+const sync=()=>{const on=favs.has(m.id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';b.setAttribute('aria-label',on?'Убрать из избранного':'Добавить в избранное')};
+sync();
+b.onclick=e=>{e.preventDefault();e.stopPropagation();toggleFav(m.id);sync();if(state.fav)renderCatalog()};
+return b;
 }
 let savedY=0,current=null;
-
 function makeCover(m){
-  const d=document.createElement('div');d.className='cover';
-  const b=document.createElement('b');b.textContent=m.title;
-  const i=document.createElement('i');i.textContent=m.year;
-  d.append(b,i);return d;
+const d=document.createElement('div');d.className='cover';
+const b=document.createElement('b');b.textContent=m.title;
+const i=document.createElement('i');i.textContent=m.year;
+d.append(b,i);return d;
 }
 function makePoster(m){
-  const img=document.createElement('img');
-  img.src=posterUrl(m.id);img.alt='Постер: '+m.title;img.loading='lazy';
-  img.onerror=function(){this.replaceWith(makeCover(m))};
-  return img;
+const img=document.createElement('img');
+img.src=posterUrl(m.id);img.alt='Постер: '+m.title;img.loading='lazy';
+img.onerror=function(){this.replaceWith(makeCover(m))};
+return img;
 }
-
 /* catalog */
 function renderCatalog(){
-  const q=state.q.trim().toLowerCase();
-  let list=MOVIES.filter(m=>(!q||m.title.toLowerCase().includes(q))&&(!state.genre||m.genre===state.genre)&&(!state.fav||favs.has(m.id))&&m.kp>=state.min);
-  if(state.wStatus==='watched') list=list.filter(m=>watched.has(m.id));
-  if(state.wStatus==='unwatched') list=list.filter(m=>!watched.has(m.id));
-  
-  window.currentFilteredList = [...list];
-
-  const grid=$('#grid');grid.innerHTML='';
-  $('#count').textContent='Найдено сериалов: '+list.length+' из '+MOVIES.length;
-  if(!list.length){
-    grid.style.display='block';
-    grid.innerHTML='<div class="none">'+(state.fav&&!favs.size?'В избранном пока пусто. Нажмите ♡ на постере сериала.':'Ничего не найдено.')+'<br><button id="r2">Сбросить фильтры</button></div>';
-    $('#r2').onclick=resetFilters;return;
-  }
-  grid.style.display='';
-  const frag=document.createDocumentFragment();
-  list.forEach(m=>{
-    const a=document.createElement('a');a.className='card';a.href='#f'+m.id;
-    const h=document.createElement('h3');h.className='ct';h.textContent=m.title;
-    const p=document.createElement('div');p.className='poster'+(watched.has(m.id)?' watched':'');
-    p.appendChild(makePoster(m));p.appendChild(makeFav(m));
-    const meta=document.createElement('div');meta.className='meta';
-    meta.innerHTML='<span class="kp">★ '+m.kp.toFixed(1)+' КП</span><span>'+m.genre+'</span>';
-    a.append(h,p,meta);frag.appendChild(a);
-  });
-  grid.appendChild(frag);
+const q=state.q.trim().toLowerCase();
+let list=MOVIES.filter(m=>(!q||m.title.toLowerCase().includes(q))&&(!state.genre||m.genre===state.genre)&&(!state.fav||favs.has(m.id))&&m.kp>=state.min);
+if(state.wStatus==='watched') list=list.filter(m=>watched.has(m.id));
+if(state.wStatus==='unwatched') list=list.filter(m=>!watched.has(m.id));
+window.currentFilteredList = [...list];
+const grid=$('#grid');grid.innerHTML='';
+$('#count').textContent='Найдено сериалов: '+list.length+' из '+MOVIES.length;
+if(!list.length){
+grid.style.display='block';
+grid.innerHTML='<div class="none">'+(state.fav&&!favs.size?'В избранном пока пусто. Нажмите ♡ на постере сериала.':'Ничего не найдено.')+'<br><button id="r2">Сбросить фильтры</button></div>';
+$('#r2').onclick=resetFilters;return;
 }
-
+grid.style.display='';
+const frag=document.createDocumentFragment();
+list.forEach(m=>{
+const a=document.createElement('a');a.className='card';a.href='#f'+m.id;
+const h=document.createElement('h3');h.className='ct';h.textContent=m.title;
+const p=document.createElement('div');p.className='poster'+(watched.has(m.id)?' watched':'');
+p.appendChild(makePoster(m));p.appendChild(makeFav(m));
+const meta=document.createElement('div');meta.className='meta';
+meta.innerHTML='<span class="kp">★ '+m.kp.toFixed(1)+' КП</span><span>'+m.genre+'</span>';
+a.append(h,p,meta);frag.appendChild(a);
+});
+grid.appendChild(frag);
+}
 /* filters */
 const genres=[...new Set(MOVIES.map(m=>m.genre))].sort((a,b)=>a.localeCompare(b,'ru'));
 function renderGenres(){
-  const box=$('#genres');box.innerHTML='';
-  ['',...genres].forEach(g=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=g||'Все';
-    b.setAttribute('aria-pressed',String(state.genre===g));
-    b.onclick=()=>{state.genre=g;renderGenres();renderCatalog()};
-    box.appendChild(b);
-  });
+const box=$('#genres');box.innerHTML='';
+['',...genres].forEach(g=>{
+const b=document.createElement('button');b.className='chip';b.textContent=g||'Все';
+b.setAttribute('aria-pressed',String(state.genre===g));
+b.onclick=()=>{state.genre=g;renderGenres();renderCatalog()};
+box.appendChild(b);
+});
 }
 function resetFilters(){state.q='';state.genre='';state.min=0;state.fav=false;state.wStatus='all';$('#favOnly').setAttribute('aria-checked','false');$('#wStatus').value='all';$('#q').value='';$('#minKp').value=0;$('#minV').textContent='0';renderGenres();renderCatalog()}
 $('#q').oninput=e=>{state.q=e.target.value;renderCatalog()};
@@ -407,159 +388,143 @@ $('#minKp').oninput=e=>{state.min=+e.target.value;$('#minV').textContent=e.targe
 $('#reset').onclick=resetFilters;
 $('#favOnly').onclick=e=>{state.fav=!state.fav;e.currentTarget.setAttribute('aria-checked',String(state.fav));renderCatalog()};
 $('#wStatus').onchange=e=>{state.wStatus=e.target.value;renderCatalog()};
-
 /* panels */
 const panels=[['#btnF','#pF'],['#btnS','#pS']];
 function closePanels(){panels.forEach(([b,p])=>{$(p).hidden=true;$(b).setAttribute('aria-expanded','false')})}
 panels.forEach(([b,p])=>{
-  $(b).onclick=e=>{e.stopPropagation();const open=$(p).hidden;closePanels();if(open){$(p).hidden=false;$(b).setAttribute('aria-expanded','true');if(p==='#pS')renderRecent()}};
-  $(p).onclick=e=>e.stopPropagation();
+$(b).onclick=e=>{e.stopPropagation();const open=$(p).hidden;closePanels();if(open){$(p).hidden=false;$(b).setAttribute('aria-expanded','true');if(p==='#pS')renderRecent()}};
+$(p).onclick=e=>e.stopPropagation();
 });
 document.addEventListener('click',closePanels);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels()});
-
 /* theme */
 function setTheme(t){
-  document.documentElement.dataset.theme=t;ls.set('pc_theme',t);
-  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+document.documentElement.dataset.theme=t;ls.set('pc_theme',t);
+document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
 }
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
 setTheme(ls.get('pc_theme','dark')==='light'?'light':'dark');
-
 /* warm filter */
 const WARM_KEY='paradise_warm_filter';
 function applyWarm(on){$('#warm-overlay').style.display=on?'block':'none';$('#warm').setAttribute('aria-checked',String(on))}
 $('#warm').onclick=e=>{const on=e.currentTarget.getAttribute('aria-checked')!=='true';applyWarm(on);ls.set(WARM_KEY,on)};
 applyWarm(ls.get(WARM_KEY,false)===true);
-
 /* recent */
 function addRecent(id){const r=ls.get('pc_recent_series',[]).filter(x=>x!==id);r.unshift(id);ls.set('pc_recent_series',r.slice(0,8))}
 function renderRecent(){
-  const ul=$('#recent');ul.innerHTML='';
-  const items=ls.get('pc_recent_series',[]).map(id=>MOVIES.find(m=>m.id===id)).filter(Boolean);
-  $('#clearRecent').hidden=!items.length;
-  if(!items.length){ul.innerHTML='<li class="empty">Пока пусто. Откройте любой сериал, и он появится здесь.</li>';return}
-  items.forEach(m=>{
-    const li=document.createElement('li'),a=document.createElement('a');
-    a.href='#f'+m.id;a.textContent=m.title+' ('+m.year+')';a.onclick=closePanels;
-    li.appendChild(a);ul.appendChild(li);
-  });
+const ul=$('#recent');ul.innerHTML='';
+const items=ls.get('pc_recent_series',[]).map(id=>MOVIES.find(m=>m.id===id)).filter(Boolean);
+$('#clearRecent').hidden=!items.length;
+if(!items.length){ul.innerHTML='<li class="empty">Пока пусто. Откройте любой сериал, и он появится здесь.</li>';return}
+items.forEach(m=>{
+const li=document.createElement('li'),a=document.createElement('a');
+a.href='#f'+m.id;a.textContent=m.title+' ('+m.year+')';a.onclick=closePanels;
+li.appendChild(a);ul.appendChild(li);
+});
 }
 $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
-
 /* movie page */
 function initPlayer(){
-  $('#player').innerHTML='<iframe src="https://kinodivbox.github.io/iframe?id='+current.id+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
-  $('#src1').setAttribute('aria-pressed','true');
+$('#player').innerHTML='<iframe src="https://reyohoho.github.io/reyohoho/#'+current.id+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
+$('#src1').setAttribute('aria-pressed','true');
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
 $('#watch').onclick=()=>$('#player').scrollIntoView({behavior:'smooth',block:'start'});
 $('#back').onclick=()=>{location.hash=''};
-
 /* recommendation */
 function pickRecommendation(m){
-  if(m.franchise){
-    const parts=MOVIES.filter(x=>x.franchise===m.franchise).sort((a,b)=>a.year-b.year||a.id-b.id);
-    const next=parts[parts.findIndex(x=>x.id===m.id)+1];
-    if(next)return next;
-  }
-  const same=MOVIES.filter(x=>x.id!==m.id&&x.genre===m.genre).sort((a,b)=>b.kp-a.kp);
-  return same.find(x=>!m.franchise||x.franchise!==m.franchise)||same[0]||null;
+if(m.franchise){
+const parts=MOVIES.filter(x=>x.franchise===m.franchise).sort((a,b)=>a.year-b.year||a.id-b.id);
+const next=parts[parts.findIndex(x=>x.id===m.id)+1];
+if(next)return next;
+}
+const same=MOVIES.filter(x=>x.id!==m.id&&x.genre===m.genre).sort((a,b)=>b.kp-a.kp);
+return same.find(x=>!m.franchise||x.franchise!==m.franchise)||same[0]||null;
 }
 function showRecommendation(m){
-  const box=$('#recommend'),rec=pickRecommendation(m);
-  if(!rec){box.hidden=true;box.innerHTML='';return}
-  box.innerHTML='';
-  const label=document.createElement('span');label.textContent=' Рекомендуем посмотреть: ';
-  const a=document.createElement('a');a.href='#f'+rec.id;a.textContent=rec.title+' ('+rec.year+')';
-  box.append(label,a);box.hidden=false;
+const box=$('#recommend'),rec=pickRecommendation(m);
+if(!rec){box.hidden=true;box.innerHTML='';return}
+box.innerHTML='';
+const label=document.createElement('span');label.textContent=' Рекомендуем посмотреть: ';
+const a=document.createElement('a');a.href='#f'+rec.id;a.textContent=rec.title+' ('+rec.year+')';
+box.append(label,a);box.hidden=false;
 }
-
 /* watched btn */
 function updateWatchedBtn(m){
-  const btn=$('#markWatched');
-  const isWatched=watched.has(m.id);
-  btn.textContent=isWatched?'Просмотрено ':'Отметить просмотренным';
-  btn.classList.toggle('is-watched',isWatched);
+const btn=$('#markWatched');
+const isWatched=watched.has(m.id);
+btn.textContent=isWatched?'Просмотрено ':'Отметить просмотренным';
+btn.classList.toggle('is-watched',isWatched);
 }
-
 function openMovie(m){
-  if(!current)savedY=window.scrollY;
-  current=m;
-  $('#catalog').hidden=true;$('#view').hidden=false;
-  $('#vposter').innerHTML='';$('#vposter').appendChild(makePoster(m));
-  $('#vtitle').textContent=m.title;
-  $('#vrat').innerHTML='<span class="kp">Кинопоиск '+m.kp.toFixed(1)+'</span><span>IMDb '+m.imdb.toFixed(1)+'</span><span>'+m.year+'</span>';
-  $('#vdesc').textContent=m.desc;
-  showRecommendation(m);
-  updateWatchedBtn(m);
-  document.title=m.title+' — PARADISE CINEMA';
-  $('#src2').href='https://reyohoho.github.io/reyohoho/#'+m.id;
-  $('#src3').href='https://flcksbr.top/film/'+m.id+'/';
-  addRecent(m.id);initPlayer();
-  window.scrollTo({top:0,behavior:'instant'});
+if(!current)savedY=window.scrollY;
+current=m;
+$('#catalog').hidden=true;$('#view').hidden=false;
+$('#vposter').innerHTML='';$('#vposter').appendChild(makePoster(m));
+$('#vtitle').textContent=m.title;
+$('#vrat').innerHTML='<span class="kp">Кинопоиск '+m.kp.toFixed(1)+'</span><span>IMDb '+m.imdb.toFixed(1)+'</span><span>'+m.year+'</span>';
+$('#vdesc').textContent=m.desc;
+showRecommendation(m);
+updateWatchedBtn(m);
+document.title=m.title+' — PARADISE CINEMA';
+$('#src2').href='https://reyohoho.github.io/reyohoho/#'+m.id;
+$('#src3').href='https://flcksbr.top/film/'+m.id+'/';
+addRecent(m.id);initPlayer();
+window.scrollTo({top:0,behavior:'instant'});
 }
 $('#markWatched').onclick=()=>{
-  if(!current)return;
-  toggleWatched(current.id);
-  updateWatchedBtn(current);
-  renderCatalog(); 
+if(!current)return;
+toggleWatched(current.id);
+updateWatchedBtn(current);
+renderCatalog();
 };
 function showCatalog(){
-  const was=current;current=null;
-  $('#player').innerHTML='';
-  $('#view').hidden=true;$('#catalog').hidden=false;
-  document.title='PARADISE CINEMA — Сериалы';
-  if(was)window.scrollTo({top:savedY,behavior:'instant'});
+const was=current;current=null;
+$('#player').innerHTML='';
+$('#view').hidden=true;$('#catalog').hidden=false;
+document.title='PARADISE CINEMA — Сериалы';
+if(was)window.scrollTo({top:savedY,behavior:'instant'});
 }
 function route(){
-  const m=location.hash.match(/^#f(\d+)$/);
-  const mv=m&&MOVIES.find(x=>x.id===+m[1]);
-  mv?openMovie(mv):showCatalog();
+const m=location.hash.match(/^#f(\d+)$/);
+const mv=m&&MOVIES.find(x=>x.id===+m[1]);
+mv?openMovie(mv):showCatalog();
 }
 window.addEventListener('hashchange',route);
-
 /* to top */
 const topBtn=$('#top');
 window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>300),{passive:true});
 topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-
 /* Перемешать каталог */
 let isShuffled = false;
-
 $('#shuffleBtn').onclick = () => {
-  const btn = $('#shuffleBtn');
-  
-  if (!isShuffled) {
-    if (window.currentFilteredList) {
-      const shuffled = [...window.currentFilteredList];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      
-      const originalMovies = [...MOVIES];
-      MOVIES.length = 0;
-      MOVIES.push(...shuffled);
-      renderCatalog();
-      
-      MOVIES.length = 0;
-      MOVIES.push(...originalMovies);
-    }
-    
-    btn.textContent = ' Вернуть как было';
-    btn.style.color = 'var(--text)';
-    btn.style.borderColor = 'var(--line)';
-    isShuffled = true;
-  } else {
-    renderCatalog();
-    btn.textContent = ' Перемешать';
-    btn.style.color = 'var(--gold)';
-    btn.style.borderColor = 'var(--gold)';
-    isShuffled = false;
-  }
+const btn = $('#shuffleBtn');
+if (!isShuffled) {
+if (window.currentFilteredList) {
+const shuffled = [...window.currentFilteredList];
+for (let i = shuffled.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+}
+const originalMovies = [...MOVIES];
+MOVIES.length = 0;
+MOVIES.push(...shuffled);
+renderCatalog();
+MOVIES.length = 0;
+MOVIES.push(...originalMovies);
+}
+btn.textContent = ' Вернуть как было';
+btn.style.color = 'var(--text)';
+btn.style.borderColor = 'var(--line)';
+isShuffled = true;
+} else {
+renderCatalog();
+btn.textContent = ' Перемешать';
+btn.style.color = 'var(--gold)';
+btn.style.borderColor = 'var(--gold)';
+isShuffled = false;
+}
 };
-
 updateFavCount();renderGenres();renderCatalog();route();
 </script>
 </body>
