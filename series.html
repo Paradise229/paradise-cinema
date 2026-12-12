@@ -425,8 +425,10 @@ li.appendChild(a);ul.appendChild(li);
 $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
 /* movie page */
 function initPlayer(){
-  const url = 'https://kinobox' + '.tv/embed/#' + current.id;
-  $('#player').innerHTML = '<iframe src="' + url + '" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
+  $('#player').innerHTML = '<div id="kbox" style="width:100%;height:100%;"></div>';
+  if (typeof kinobox === 'function') {
+    kinobox('#kbox', { search: { kinopoisk: current.id } });
+  }
   $('#src1').setAttribute('aria-pressed','true');
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
@@ -528,5 +530,6 @@ isShuffled = false;
 };
 updateFavCount();renderGenres();renderCatalog();route();
 </script>
+<script src="https://kinobox.tv/kinobox.js"></script>
 </body>
 </html>
