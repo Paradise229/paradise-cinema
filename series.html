@@ -425,7 +425,8 @@ li.appendChild(a);ul.appendChild(li);
 $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
 /* movie page */
 function initPlayer(){
-  $('#player').innerHTML='<iframe src="https://github.io+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
+  const url = 'https://kinodivbox' + '.github.io/iframe/?id=' + current.id;
+  $('#player').innerHTML = '<iframe src="' + url + '" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
   $('#src1').setAttribute('aria-pressed','true');
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
