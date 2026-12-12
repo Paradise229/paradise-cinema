@@ -850,8 +850,10 @@ function renderRecent(){
 $('#clearRecent').onclick=()=>{ls.set('pc_recent',[]);renderRecent()};
 
 /* movie page */
+/* movie page */
 function initPlayer(){
-  $('#player').innerHTML='<iframe src="https://kinodivbox.github.io/iframe?id='+current.id+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
+  const url = 'https://flcksbr' + '.top/film/' + current.id + '/';
+  $('#player').innerHTML = '<iframe src="' + url + '" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
   $('#src1').setAttribute('aria-pressed','true');
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
