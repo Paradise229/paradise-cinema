@@ -426,10 +426,10 @@ $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
 /* movie page */
 /* movie page */
 function initPlayer(){
-  const url = 'https://flcksbr' + '.top/film/' + current.id + '/';
+  const url = 'player.html?id=' + current.id;
   $('#player').innerHTML = '<iframe src="' + url + '" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
   $('#src1').setAttribute('aria-pressed','true');
-    }
+}
 $('#src1').onclick=()=>{if(current)initPlayer()};
 $('#watch').onclick=()=>$('#player').scrollIntoView({behavior:'smooth',block:'start'});
 $('#back').onclick=()=>{location.hash=''};
