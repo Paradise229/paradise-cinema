@@ -2,55 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Player</title>
-<style>
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; color: #fff; }
-  #kbox { width: 100%; height: 100%; }
-  .msg { display: flex; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 20px; color: #a2a8b6; }
-</style>
+<style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style>
 </head>
 <body>
-<div id="kbox"><div class="msg">Загрузка плеера...</div></div>
-
 <script>
-  const params = new URLSearchParams(location.search);
-  const kpId = params.get('id') || location.hash.replace(/\D/g, '');
-
-  // Список актуальных зеркал скрипта Kinobox (если одно упадет, грузится следующее)
-  const MIRRORS = [
-    'https://kinobox.in',
-    'https://kinobox.tv',
-    'https://kinobox.su'
-  ];
-
-  function loadScript(index) {
-    if (index >= MIRRORS.length) {
-      document.getElementById('kbox').innerHTML = '<div class="msg">Не удалось загрузить балансеры. Попробуйте включить VPN или открыть резервный источник.</div>';
-      return;
-    }
-    const s = document.createElement('script');
-    s.src = MIRRORS[index];
-    s.onload = () => {
-      const fn = window.kbox || window.kinobox;
-      if (typeof fn === 'function') {
-        document.getElementById('kbox').innerHTML = '';
-        fn('#kbox', {
-          search: { kinopoisk: kpId },
-          menu: { default: 'menu_list', mobile: 'menu_button' }
-        });
-      } else {
-        loadScript(index + 1);
-      }
-    };
-    s.onerror = () => loadScript(index + 1);
-    document.body.appendChild(s);
-  }
-
-  if (kpId) {
-    loadScript(0);
-  } else {
-    document.getElementById('kbox').innerHTML = '<div class="msg">Не передан ID фильма</div>';
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) {
+    document.body.innerHTML = '<iframe src="https://www.sspoisk' + '.ru/film/' + id + '/" allowfullscreen></iframe>';
   }
 </script>
 </body>
