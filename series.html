@@ -424,11 +424,11 @@ li.appendChild(a);ul.appendChild(li);
 }
 $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
 /* movie page */
-/* movie page */
-function initPlayer(){
-  const url = 'player.html?id=' + current.id;
+function initPlayer(alt){
+  const url = 'player.html?id=' + current.id + '&type=series' + (alt ? '&src=2' : '');
   $('#player').innerHTML = '<iframe src="' + url + '" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
-  $('#src1').setAttribute('aria-pressed','true');
+  $('#src1').setAttribute('aria-pressed', String(!alt));
+  $('#src1_alt').setAttribute('aria-pressed', String(!!alt));
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
 $('#watch').onclick=()=>$('#player').scrollIntoView({behavior:'smooth',block:'start'});
