@@ -449,7 +449,8 @@ $('#clearRecent').onclick=()=>{ls.set('pc_recent_series',[]);renderRecent()};
 
 /* movie page */
 function initPlayer(){
-  $('#player').innerHTML='<iframe src="https://github.io+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>';
+  const PLAYER='';/* <-- вставьте адрес плеера, который открывает фильм по id Кинопоиска, например https://example.com/player/ */
+  $('#player').innerHTML=PLAYER?'<iframe src="'+PLAYER+current.id+'" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>':'<p class="empty" style="padding:20px;color:#a2a8b6">Адрес плеера не указан (константа PLAYER в initPlayer).</p>';
   $('#src1').setAttribute('aria-pressed','true');
 }
 $('#src1').onclick=()=>{if(current)initPlayer()};
