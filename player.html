@@ -5,7 +5,6 @@
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}
   iframe{width:100%;height:100%;border:0;display:block}
-  iframe.crop{height:calc(100% + 240px);margin-top:-95px}
 </style>
 </head>
 <body>
@@ -14,16 +13,29 @@
   const id = p.get('id');
   const src = p.get('src');
   const type = p.get('type') === 'series' ? 'series' : 'film';
+
   if (id) {
-    if (src === '2') {
-      // Резервный источник №1 (sspoisk)
-      document.body.innerHTML = '<iframe class="crop" src="https://www.sspoisk.ru/' + type + '/' + id + '/" scrolling="no" allowfullscreen></iframe>';
-    } else if (src === '3') {
-      // Резервный источник №2 (Kinokino / Flicksbar mirror)
-      document.body.innerHTML = '<iframe src="https://kinokino.win/' + type + '/' + id + '/" allowfullscreen></iframe>';
-    } else {
-      // Основной источник — актуальный Flicksbar
-      document.body.innerHTML = '<iframe src="https://flicksbar.club/' + type + '/' + id + '/" allowfullscreen></iframe>';
+    let url = '';
+
+    // Основной источник — KinoPlayerTop
+    if (!src || src === '1') {
+      url = 'https://kinoplayertop.vercel.app/#/' + (type === 'series' ? 'serials' : 'films') + '/' + id;
+    }
+    // Запасной — KinoFlex
+    else if (src === '2') {
+      url = 'https://kinoflextv.vercel.app/#/' + (type === 'series' ? 'serials' : 'films') + '/' + id;
+    }
+    // Третий резерв — KinodivBox
+    else if (src === '3') {
+      url = 'https://kinodivbox.github.io/iframe?id=' + id;
+    }
+    // Зеркало KinoPlayerTop (если основной домен недоступен)
+    else if (src === '4') {
+      url = 'https://kinoplayertop.tatnet.app/#/' + (type === 'series' ? 'serials' : 'films') + '/' + id;
+    }
+
+    if (url) {
+      document.body.innerHTML = '<iframe src="' + url + '" allowfullscreen></iframe>';
     }
   }
 </script>
