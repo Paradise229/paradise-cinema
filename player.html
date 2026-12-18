@@ -12,30 +12,25 @@
   const p = new URLSearchParams(location.search);
   const id = p.get('id');
   const src = p.get('src');
-  const type = p.get('type') === 'series' ? 'series' : 'film';
 
   if (id) {
     let url = '';
 
-    // Основной источник — KinoPlayerTop
+    // Основной — встраиваемый KinoPlayerTop
     if (!src || src === '1') {
-      url = 'https://kinoplayertop.tatnet.app/#/films/667667' + (type === 'series' ? 'serials' : 'films') + '/' + id;
+      url = 'https://kinoplayertop.tatnet.app/embed/#' + id;
     }
-    // Запасной — KinoFlex
+    // Запасной — KinoFlex (если у него такой же embed)
     else if (src === '2') {
-      url = 'https://kinoflextv.vercel.app/#/' + (type === 'series' ? 'serials' : 'films') + '/' + id;
+      url = 'https://kinoflex.tatnet.app/embed/#' + id;
     }
-    // Третий резерв — KinodivBox
+    // Резерв — KinodivBox
     else if (src === '3') {
       url = 'https://kinodivbox.github.io/iframe?id=' + id;
     }
-    // Зеркало KinoPlayerTop (если основной домен недоступен)
-    else if (src === '4') {
-      url = 'https://kinoplayertop.tatnet.app/#/' + (type === 'series' ? 'serials' : 'films') + '/' + id;
-    }
 
     if (url) {
-      document.body.innerHTML = '<iframe src="' + url + '" allowfullscreen></iframe>';
+      document.body.innerHTML = '<iframe src="' + url + '" allowfullscreen allow="autoplay; fullscreen"></iframe>';
     }
   }
 </script>
