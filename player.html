@@ -16,9 +16,14 @@
   const type = p.get('type') === 'series' ? 'series' : 'film';
   if (id) {
     if (src === '2') {
-      document.body.innerHTML = '<iframe class="crop" src="https://www.sspoisk' + '.ru/' + type + '/' + id + '/" scrolling="no" allowfullscreen></iframe>';
+      // Резервный источник №1 (sspoisk)
+      document.body.innerHTML = '<iframe class="crop" src="https://www.sspoisk.ru/' + type + '/' + id + '/" scrolling="no" allowfullscreen></iframe>';
+    } else if (src === '3') {
+      // Резервный источник №2 (Kinokino / Flicksbar mirror)
+      document.body.innerHTML = '<iframe src="https://kinokino.win/' + type + '/' + id + '/" allowfullscreen></iframe>';
     } else {
-      document.body.innerHTML = '<iframe src="https://flcksbr' + '.top/film/' + id + '/" allowfullscreen></iframe>';
+      // Основной источник — актуальный Flicksbar
+      document.body.innerHTML = '<iframe src="https://flicksbar.club/' + type + '/' + id + '/" allowfullscreen></iframe>';
     }
   }
 </script>
